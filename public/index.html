@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KICKSZONE — Tu Estilo, Tu Actitud</title>
+  <meta name="description" content="KICKSZONE - Tienda de zapatos con los mejores sneakers, botas y sandalias. Estilo juvenil, precios increíbles. ¡Compra ahora!">
+  <meta name="keywords" content="zapatos, sneakers, botas, sandalias, moda, urbano, juvenil, comprar zapatos">
+
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="navbar-brand" id="navbar-brand">
+        <span class="logo-text" id="store-logo-text">KICKSZONE</span>
+      </a>
+
+      <ul class="navbar-nav" id="navbar-nav">
+        <li><a href="#inicio" class="active" onclick="closeMenu()">Inicio</a></li>
+        <li><a href="#categorias" onclick="closeMenu()">Categorías</a></li>
+        <li><a href="#catalogo" onclick="closeMenu()">Catálogo</a></li>
+        <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <button class="cart-btn" id="cart-toggle" aria-label="Abrir carrito">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-slider" id="hero-slider">
+      <!-- Banners loaded dynamically -->
+    </div>
+    <div class="container">
+      <div class="hero-content" id="hero-content">
+        <div class="hero-label">
+          <i class="fas fa-fire"></i>
+          <span>Nueva Colección 2026</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">
+          Eleva Tu <span class="highlight">Estilo</span> A Otro Nivel
+        </h1>
+        <p class="hero-description" id="hero-description">
+          Descubre los sneakers, botas y sandalias que van a dominar las calles. Estilo juvenil, calidad premium.
+        </p>
+        <div class="hero-buttons">
+          <a href="#catalogo" class="btn btn-primary btn-lg" id="hero-cta">
+            <i class="fas fa-bolt"></i> Ver Catálogo
+          </a>
+          <a href="#" class="btn btn-secondary btn-lg" id="hero-whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> Escríbenos
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-dots" id="hero-dots"></div>
+  </section>
+
+  <!-- ===== Categories Section ===== -->
+  <section class="categories-section" id="categorias">
+    <div class="container">
+      <p class="section-subtitle animate-on-scroll">Encuentra tu estilo perfecto</p>
+      <h2 class="section-title animate-on-scroll">Nuestras <span class="accent">Categorías</span></h2>
+      <br>
+      <div class="categories-grid" id="categories-grid">
+        <!-- Categories loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Featured Products ===== -->
+  <section class="featured-section" id="destacados">
+    <div class="container">
+      <p class="section-subtitle animate-on-scroll">Los que todos quieren 🔥</p>
+      <h2 class="section-title animate-on-scroll">Productos <span class="accent">Destacados</span></h2>
+      <br>
+      <div class="products-grid" id="featured-grid">
+        <!-- Featured products loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Catalog Section ===== -->
+  <section class="products-section" id="catalogo">
+    <div class="container">
+      <p class="section-subtitle animate-on-scroll">Todo lo que necesitas en un solo lugar</p>
+      <h2 class="section-title animate-on-scroll">Nuestro <span class="accent">Catálogo</span></h2>
+      <br>
+      <div class="products-toolbar animate-on-scroll">
+        <div class="products-filters" id="products-filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <!-- Filter buttons loaded dynamically -->
+        </div>
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="search-input" placeholder="Buscar zapatos...">
+        </div>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Products loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA Section ===== -->
+  <section class="cta-section" id="contacto">
+    <div class="container">
+      <div class="cta-content animate-on-scroll">
+        <h2>¿Listo para estrenar? 🔥</h2>
+        <p>Escríbenos por WhatsApp y te ayudamos a encontrar el par perfecto para ti</p>
+        <a href="#" class="cta-whatsapp" id="cta-whatsapp" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+          Chatea con Nosotros
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo-text" id="footer-store-name">KICKSZONE</div>
+          <p id="footer-store-slogan">Tu estilo, tu actitud. Los mejores zapatos al mejor precio.</p>
+          <div class="footer-social" id="footer-social">
+            <!-- Social links loaded dynamically -->
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#categorias">Categorías</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col" id="footer-categories">
+          <h4>Categorías</h4>
+          <ul>
+            <!-- Loaded dynamically -->
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#" id="footer-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+            <li><a href="#" id="footer-email"><i class="fas fa-envelope"></i> Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <span id="footer-copyright-name">KICKSZONE</span>. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Product Modal ===== -->
+  <div class="modal-overlay" id="product-modal">
+    <button class="modal-close" id="modal-close">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="product-modal">
+      <div class="modal-image-section">
+        <div class="modal-main-image" id="modal-main-image">
+          <img src="" alt="Producto" id="modal-img">
+        </div>
+        <div class="modal-image-thumbs" id="modal-thumbs"></div>
+      </div>
+      <div class="modal-details">
+        <span class="modal-category" id="modal-category"></span>
+        <h2 class="modal-title" id="modal-name"></h2>
+        <p class="modal-description" id="modal-description"></p>
+        <div class="modal-price" id="modal-price"></div>
+
+        <div>
+          <p class="modal-option-label">Talla</p>
+          <div class="modal-sizes" id="modal-sizes"></div>
+        </div>
+
+        <div>
+          <p class="modal-option-label">Color</p>
+          <div class="modal-colors" id="modal-colors"></div>
+        </div>
+
+        <div>
+          <p class="modal-option-label">Cantidad</p>
+          <div class="modal-quantity">
+            <div class="qty-control">
+              <button id="qty-minus">−</button>
+              <input type="number" id="qty-input" value="1" min="1" max="10">
+              <button id="qty-plus">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary modal-add-cart" id="modal-add-cart">
+          <i class="fas fa-shopping-bag"></i> Agregar al Carrito
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Cart Sidebar ===== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Mi Carrito (<span id="cart-sidebar-count">0</span>)</h3>
+      <button class="btn-icon btn-secondary" id="cart-close" aria-label="Cerrar carrito">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <span class="icon">🛒</span>
+        <p>Tu carrito está vacío</p>
+        <a href="#catalogo" class="btn btn-secondary btn-sm" onclick="closeCart()">Ir al Catálogo</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-total">
+        <span class="label">Total</span>
+        <span class="amount" id="cart-total-amount">$0</span>
+      </div>
+      <button class="cart-checkout" id="cart-checkout">
+        <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== WhatsApp Float ===== -->
+  <a href="#" class="whatsapp-float" id="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ===== Toast Container ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

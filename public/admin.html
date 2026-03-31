@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — KICKSZONE</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== Login Page ===== -->
+  <div class="login-page" id="login-page">
+    <div class="login-card">
+      <h1>KICKSZONE</h1>
+      <p>Panel de Administración</p>
+      <div class="login-error" id="login-error"></div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Usuario</label>
+          <input type="text" id="login-username" placeholder="admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">
+          <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Admin Layout ===== -->
+  <div class="admin-layout" id="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <h2>KICKSZONE</h2>
+        <small>Panel de Administración</small>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active" data-section="dashboard" onclick="showSection('dashboard', this)"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+        <li><a href="#" data-section="products" onclick="showSection('products', this)"><i class="fas fa-shoe-prints"></i> Productos</a></li>
+        <li><a href="#" data-section="categories" onclick="showSection('categories', this)"><i class="fas fa-tags"></i> Categorías</a></li>
+        <li><a href="#" data-section="banners" onclick="showSection('banners', this)"><i class="fas fa-images"></i> Banners</a></li>
+        <li><a href="#" data-section="settings" onclick="showSection('settings', this)"><i class="fas fa-cog"></i> Configuración</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="user-avatar">A</div>
+          <div>
+            <div class="user-name" id="user-name">Admin</div>
+            <div class="user-role">Administrador</div>
+          </div>
+        </div>
+        <a href="/" class="view-store-link" target="_blank"><i class="fas fa-external-link-alt"></i> Ver Tienda</a>
+        <br><br>
+        <button class="btn btn-secondary btn-sm" onclick="logout()" style="width:100%"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main" id="admin-main">
+
+      <!-- ===== DASHBOARD ===== -->
+      <div class="admin-section active" id="section-dashboard">
+        <div class="admin-header">
+          <h1>Dashboard</h1>
+          <a href="/" target="_blank" class="view-store-link"><i class="fas fa-external-link-alt"></i> Ver Tienda</a>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th colspan="4">Productos Recientes</th></tr>
+              <tr>
+                <th>Imagen</th>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="recent-products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== PRODUCTS ===== -->
+      <div class="admin-section" id="section-products">
+        <div class="admin-header">
+          <h1>Productos</h1>
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="openProductModal()"><i class="fas fa-plus"></i> Nuevo Producto</button>
+          </div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== CATEGORIES ===== -->
+      <div class="admin-section" id="section-categories">
+        <div class="admin-header">
+          <h1>Categorías</h1>
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="openCategoryModal()"><i class="fas fa-plus"></i> Nueva Categoría</button>
+          </div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Productos</th>
+                <th>Orden</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="categories-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== BANNERS ===== -->
+      <div class="admin-section" id="section-banners">
+        <div class="admin-header">
+          <h1>Banners Hero</h1>
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="openBannerModal()"><i class="fas fa-plus"></i> Nuevo Banner</button>
+          </div>
+        </div>
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Título</th>
+                <th>Subtítulo</th>
+                <th>Orden</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="banners-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS ===== -->
+      <div class="admin-section" id="section-settings">
+        <div class="admin-header">
+          <h1>Configuración de la Tienda</h1>
+        </div>
+        <div class="data-table-wrapper" style="padding:30px;">
+          <form id="settings-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre de la Tienda</label>
+                <input type="text" id="cfg-store-name" placeholder="KICKSZONE">
+              </div>
+              <div class="form-group">
+                <label>Slogan</label>
+                <input type="text" id="cfg-store-slogan" placeholder="Tu estilo, tu actitud">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>WhatsApp (con código de país)</label>
+                <input type="text" id="cfg-whatsapp" placeholder="573235346823">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="cfg-email" placeholder="info@kickszone.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Instagram</label>
+                <input type="text" id="cfg-instagram" placeholder="@kickszone">
+              </div>
+              <div class="form-group">
+                <label>Facebook (URL)</label>
+                <input type="text" id="cfg-facebook" placeholder="https://facebook.com/kickszone">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>TikTok</label>
+                <input type="text" id="cfg-tiktok" placeholder="@kickszone">
+              </div>
+              <div class="form-group">
+                <label>Moneda</label>
+                <select id="cfg-currency">
+                  <option value="COP">COP - Peso Colombiano</option>
+                  <option value="USD">USD - Dólar</option>
+                  <option value="EUR">EUR - Euro</option>
+                  <option value="MXN">MXN - Peso Mexicano</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Dirección</label>
+              <input type="text" id="cfg-address" placeholder="Calle 123, Ciudad">
+            </div>
+            <br>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Guardar Configuración</button>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===== Product Modal ===== -->
+  <div class="admin-modal-overlay" id="product-modal-overlay">
+    <div class="admin-modal" style="width:700px;">
+      <div class="admin-modal-header">
+        <h3 id="product-modal-title">Nuevo Producto</h3>
+        <button class="close-btn" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="product-form">
+          <input type="hidden" id="prod-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre del Producto</label>
+              <input type="text" id="prod-name" required placeholder="Air Pulse Neon">
+            </div>
+            <div class="form-group">
+              <label>Categoría</label>
+              <select id="prod-category"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea id="prod-description" placeholder="Describe el producto..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Precio</label>
+              <input type="number" id="prod-price" required placeholder="289900">
+            </div>
+            <div class="form-group">
+              <label>Precio Oferta (opcional)</label>
+              <input type="number" id="prod-sale-price" placeholder="249900">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Stock</label>
+              <input type="number" id="prod-stock" placeholder="25">
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end; gap:20px;">
+              <div class="form-check">
+                <input type="checkbox" id="prod-featured">
+                <label for="prod-featured">Destacado</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" id="prod-active" checked>
+                <label for="prod-active">Activo</label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tallas (separadas por coma)</label>
+            <input type="text" id="prod-sizes" placeholder="36, 37, 38, 39, 40, 41, 42">
+          </div>
+          <div class="form-group">
+            <label>Colores (separados por coma)</label>
+            <input type="text" id="prod-colors" placeholder="Negro/Azul, Blanco/Rojo">
+          </div>
+          <div class="form-group">
+            <label>Imágenes</label>
+            <div class="image-upload-area" onclick="document.getElementById('prod-images').click()">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Click para seleccionar imágenes (máx. 5)</p>
+            </div>
+            <input type="file" id="prod-images" accept="image/*" multiple style="display:none" onchange="previewProductImages(this)">
+            <div class="image-preview-grid" id="prod-image-preview"></div>
+          </div>
+        </form>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="btn btn-secondary" onclick="closeProductModal()">Cancelar</button>
+        <button class="btn btn-primary" id="product-save-btn" onclick="saveProduct()">
+          <i class="fas fa-save"></i> Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Category Modal ===== -->
+  <div class="admin-modal-overlay" id="category-modal-overlay">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="category-modal-title">Nueva Categoría</h3>
+        <button class="close-btn" onclick="closeCategoryModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="category-form">
+          <input type="hidden" id="cat-id">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="cat-name" required placeholder="Sneakers">
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea id="cat-description" placeholder="Descripción de la categoría"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Orden de Visualización</label>
+              <input type="number" id="cat-order" value="0">
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <div class="form-check">
+                <input type="checkbox" id="cat-active" checked>
+                <label for="cat-active">Activa</label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Imagen</label>
+            <div class="image-upload-area" onclick="document.getElementById('cat-image').click()">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Click para seleccionar imagen</p>
+            </div>
+            <input type="file" id="cat-image" accept="image/*" style="display:none" onchange="previewCatImage(this)">
+            <div class="image-preview-grid" id="cat-image-preview"></div>
+          </div>
+        </form>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="btn btn-secondary" onclick="closeCategoryModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveCategory()"><i class="fas fa-save"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Banner Modal ===== -->
+  <div class="admin-modal-overlay" id="banner-modal-overlay">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="banner-modal-title">Nuevo Banner</h3>
+        <button class="close-btn" onclick="closeBannerModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="banner-form">
+          <input type="hidden" id="ban-id">
+          <div class="form-group">
+            <label>Título</label>
+            <input type="text" id="ban-title" placeholder="Nueva Colección 2026">
+          </div>
+          <div class="form-group">
+            <label>Subtítulo</label>
+            <input type="text" id="ban-subtitle" placeholder="Los mejores estilos del año">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Texto del Botón</label>
+              <input type="text" id="ban-btn-text" value="Comprar Ahora">
+            </div>
+            <div class="form-group">
+              <label>Link del Botón</label>
+              <input type="text" id="ban-btn-link" value="#catalogo">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Orden</label>
+              <input type="number" id="ban-order" value="0">
+            </div>
+            <div class="form-group" style="display:flex;align-items:flex-end;">
+              <div class="form-check">
+                <input type="checkbox" id="ban-active" checked>
+                <label for="ban-active">Activo</label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Imagen del Banner</label>
+            <div class="image-upload-area" onclick="document.getElementById('ban-image').click()">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Click para seleccionar imagen</p>
+            </div>
+            <input type="file" id="ban-image" accept="image/*" style="display:none" onchange="previewBannerImage(this)">
+            <div class="image-preview-grid" id="ban-image-preview"></div>
+          </div>
+        </form>
+      </div>
+      <div class="admin-modal-footer">
+        <button class="btn btn-secondary" onclick="closeBannerModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveBanner()"><i class="fas fa-save"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="admin-toast" id="admin-toast"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
